@@ -33,11 +33,23 @@ ACTUAL_DENO_SHA256="$(shasum -a 256 "$DENO_PATH" | awk '{print $1}')"
   print -u2 "Checksum Deno non valido"
   exit 1
 }
+ICONSET="$BUILD_DIR/srt-compass.iconset"
+ICON_PATH="$BUILD_DIR/srt-compass.icns"
+mkdir -p "$ICONSET"
+for size in 16 32 128 256 512; do
+  retina_size=$((size * 2))
+  sips -z "$size" "$size" "$PROJECT_DIR/packaging/srt-compass.png" \
+    --out "$ICONSET/icon_${size}x${size}.png" >/dev/null
+  sips -z "$retina_size" "$retina_size" "$PROJECT_DIR/packaging/srt-compass.png" \
+    --out "$ICONSET/icon_${size}x${size}@2x.png" >/dev/null
+done
+iconutil --convert icns --output "$ICON_PATH" "$ICONSET"
+
 export PYINSTALLER_CONFIG_DIR="$BUILD_DIR/pyinstaller-cache"
 PYTHON_BIN="python3"
 [[ -x "$PROJECT_DIR/.venv/bin/python" ]] && PYTHON_BIN="$PROJECT_DIR/.venv/bin/python"
 "$PYTHON_BIN" -m PyInstaller --noconfirm --windowed --name "SRT Compass" \
-  --osx-bundle-identifier "org.videosottotitoli.app" \
+  --osx-bundle-identifier "org.videosottotitoli.app" --icon "$ICON_PATH" \
   --exclude-module tiktoken --exclude-module numpy --exclude-module scipy \
   --exclude-module pandas --exclude-module matplotlib --exclude-module PIL \
   --additional-hooks-dir "$PROJECT_DIR/packaging-hooks" \

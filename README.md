@@ -1,5 +1,7 @@
 # SRT Compass
 
+<img src="packaging/srt-compass.png" alt="SRT Compass icon, a subtitle bubble with a compass needle" width="112" height="112">
+
 SRT Compass is a cross-platform desktop application for creating, translating and
 improving SRT subtitles. It accepts local video, WebM and audio files, or
 individual public video links, lets you select a time range, and keeps
@@ -16,8 +18,8 @@ the primary system language, falling back to English. Change it from
 ## Features
 
 - Transcribe speech in English, Italian, Japanese and French.
-- Use local video or audio sources, including WebM, MP3, M4A, WAV, FLAC and
-  Ogg/Opus files.
+- Use local video or audio sources, including MP4, MOV, MKV, WebM, MP3,
+  M4A, WAV, FLAC and Ogg/Opus.
 - Produce final subtitles in the original language, English, Italian or Japanese.
 - Select a start and end time while preserving absolute video timestamps.
 - Translate, contextually revise and improve the readability of existing SRT files.
